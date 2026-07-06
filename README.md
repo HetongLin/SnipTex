@@ -1,4 +1,4 @@
-````markdown
+
 <div align="center">
   <img src="src/SnipTex/Assets/SnipTex.png" width="128" alt="SnipTex icon">
 
@@ -200,4 +200,3 @@ artifacts/    Locally generated builds and installers
 ### License
 
 This project is licensed under the [MIT License](LICENSE).
-````
