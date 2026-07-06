@@ -1,0 +1,267 @@
+<Window x:Class="SnipTex.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SnipTex Settings" Width="780" Height="860" MinWidth="700" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#F5F5F7"
+        FontFamily="Segoe UI Variable Text, Segoe UI" Foreground="#1D1D1F"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#0071E3" />
+    <SolidColorBrush x:Key="TextBrush" Color="#1D1D1F" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#6E6E73" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#D2D2D7" />
+
+    <Style x:Key="SectionTitle" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <Style x:Key="SectionCaption" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,0,0,18" />
+    </Style>
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#424245" />
+      <Setter Property="Margin" Value="1,0,0,7" />
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="24" />
+      <Setter Property="Margin" Value="0,0,0,16" />
+      <Setter Property="Effect">
+        <Setter.Value>
+          <DropShadowEffect BlurRadius="20" ShadowDepth="2" Opacity="0.07" Color="#000000" />
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Background" Value="#FBFBFD" />
+      <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="InputBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="11,0" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="InputBorder" Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                <Setter TargetName="InputBorder" Property="BorderThickness" Value="1.5" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="InputBorder" Property="Opacity" Value="0.55" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="PasswordBox">
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Background" Value="#FBFBFD" />
+      <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="PasswordBox">
+            <Border x:Name="InputBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="11,0" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="InputBorder" Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                <Setter TargetName="InputBorder" Property="BorderThickness" Value="1.5" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SecondaryButton" TargetType="Button">
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Padding" Value="17,0" />
+      <Setter Property="Margin" Value="8,0,0,0" />
+      <Setter Property="MinWidth" Value="92" />
+      <Setter Property="Background" Value="#E8E8ED" />
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" CornerRadius="19">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="{TemplateBinding Padding}" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.82" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.65" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.4" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+      <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style x:Key="InlineButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="MinWidth" Value="58" />
+      <Setter Property="Margin" Value="0" />
+    </Style>
+  </Window.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel MaxWidth="700" Margin="28,28,20,36"
+                HorizontalAlignment="Stretch">
+      <TextBlock Text="SnipTex" FontSize="32" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+      <TextBlock Text="Capture mathematics. Paste clean LaTeX." FontSize="14"
+                 Foreground="{StaticResource SecondaryTextBrush}" Margin="1,4,0,26" />
+
+      <Border x:Name="DisclosurePanel" Style="{StaticResource Card}"
+              Background="#EAF4FF" BorderBrush="#C5E1FC" BorderThickness="1">
+        <StackPanel>
+          <TextBlock Text="Privacy" Style="{StaticResource SectionTitle}" />
+          <TextBlock Text="Only images you explicitly capture or choose from the clipboard are sent to Alibaba Cloud Model Studio. Images and recognized text are not stored locally by SnipTex."
+                     Foreground="#335E85" TextWrapping="Wrap" FontSize="13" LineHeight="20" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Connection" Style="{StaticResource SectionTitle}" />
+          <TextBlock Text="Your API key is stored securely in Windows Credential Manager."
+                     Style="{StaticResource SectionCaption}" />
+          <TextBlock Text="API ENDPOINT" Style="{StaticResource FieldLabel}" />
+          <TextBox x:Name="EndpointTextBox" Margin="0,0,0,15" />
+          <Grid Margin="0,0,0,2">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="0.38*" />
+              <ColumnDefinition Width="18" />
+              <ColumnDefinition Width="0.62*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="MODEL" Style="{StaticResource FieldLabel}" />
+              <TextBox x:Name="ModelTextBox" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="API KEY" Style="{StaticResource FieldLabel}" />
+              <Grid>
+                <PasswordBox x:Name="ApiKeyBox" Margin="0,0,72,0" />
+                <TextBox x:Name="ApiKeyTextBox" Visibility="Collapsed" Margin="0,0,72,0" />
+                <Button x:Name="ApiKeyVisibilityButton" Content="Show"
+                        Style="{StaticResource InlineButton}" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="0,0,5,0"
+                        Click="ToggleApiKeyVisibility_Click" />
+              </Grid>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Capture" Style="{StaticResource SectionTitle}" />
+          <TextBlock Text="Choose how SnipTex starts and opens the Windows snipping overlay."
+                     Style="{StaticResource SectionCaption}" />
+          <TextBlock Text="GLOBAL HOTKEY" Style="{StaticResource FieldLabel}" />
+          <TextBox x:Name="HotkeyTextBox" Margin="0,0,0,15" />
+          <CheckBox x:Name="StartupCheckBox" Content="Start SnipTex with Windows" FontSize="13" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Cost Controls" Style="{StaticResource SectionTitle}" />
+          <TextBlock Text="Pricing estimates and hard limits protect against unexpected API spend."
+                     Style="{StaticResource SectionCaption}" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="18" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="15" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel>
+              <TextBlock Text="INPUT CNY / 1M TOKENS" Style="{StaticResource FieldLabel}" />
+              <TextBox x:Name="InputPriceTextBox" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="OUTPUT CNY / 1M TOKENS" Style="{StaticResource FieldLabel}" />
+              <TextBox x:Name="OutputPriceTextBox" />
+            </StackPanel>
+            <StackPanel Grid.Row="2">
+              <TextBlock Text="PER-REQUEST LIMIT (CNY)" Style="{StaticResource FieldLabel}" />
+              <TextBox x:Name="RequestLimitTextBox" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2">
+              <TextBlock Text="MONTHLY LIMIT (CNY)" Style="{StaticResource FieldLabel}" />
+              <TextBox x:Name="MonthlyLimitTextBox" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <Grid Margin="0,0,0,4">
+            <TextBlock Text="Conversion Prompt" Style="{StaticResource SectionTitle}" />
+            <Button Content="Restore Default" Style="{StaticResource InlineButton}"
+                    HorizontalAlignment="Right" Click="RestorePrompt_Click" />
+          </Grid>
+          <TextBlock Text="This is the complete instruction sent to the model. No hidden prompt is appended."
+                     Style="{StaticResource SectionCaption}" />
+          <TextBox x:Name="CustomPromptTextBox" Height="190" MinHeight="140"
+                   AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap"
+                   VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" />
+        </StackPanel>
+      </Border>
+
+      <TextBlock x:Name="StatusText" TextWrapping="Wrap" FontSize="13"
+                 Foreground="#C9342F" Margin="3,0,3,14" />
+      <StackPanel x:Name="ActionButtons" Orientation="Horizontal" HorizontalAlignment="Center">
+        <Button Content="Test Clipboard" Style="{StaticResource SecondaryButton}" Click="Test_Click" />
+        <Button Content="Usage" Style="{StaticResource SecondaryButton}" Click="Usage_Click" />
+        <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Click="Cancel_Click" />
+        <Button Content="Save" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Save_Click" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

@@ -1,0 +1,12 @@
+.dotnet/
+dotnet-install.ps1
+dotnet-sdk-*.zip
+**/bin/
+**/obj/
+.vs/
+artifacts/
+*.user
+*.suo
+.appdata/
+.nuget/
+.dotnet-home/
